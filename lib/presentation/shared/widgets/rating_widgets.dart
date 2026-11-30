@@ -20,9 +20,9 @@ class RatingItem extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 10, 8, 10),
       decoration: BoxDecoration(
-        color: AppColors.primary.withOpacity(.055),
+        color: AppColors.primary.withValues(alpha: .055),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: AppColors.primary.withOpacity(.08)),
+        border: Border.all(color: AppColors.primary.withValues(alpha: .08)),
       ),
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -70,7 +70,7 @@ class StarsRow extends StatelessWidget {
         final selected = star <= score;
         final icon = Icon(
           selected ? Icons.star_rounded : Icons.star_border_rounded,
-          color: selected ? AppColors.primary : AppColors.primary.withOpacity(.35),
+          color: selected ? AppColors.primary : AppColors.primary.withValues(alpha: .35),
           size: 27,
         );
 
@@ -114,7 +114,7 @@ class _RatingTitle extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           decoration: BoxDecoration(
-            color: AppColors.primary.withOpacity(.12),
+            color: AppColors.primary.withValues(alpha: .12),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Text(

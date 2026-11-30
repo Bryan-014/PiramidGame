@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:signals/signals_flutter.dart';
-import 'core/routes/app_router.dart';
-import 'core/theme/app_theme.dart';
+import 'core/routes/app_routes.dart';
+import 'core/theme/theme_controller.dart';
 import 'data/services/theme_service.dart';
 import 'firebase_options.dart';
 
@@ -10,13 +10,22 @@ final _isDarkMode = signal<bool>(false);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-
-  final isDark = await ThemeService().carregarTema();
-  _isDarkMode.value = isDark;
-
+  try {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  } catch (error, stackTrace) {
+    debugPrint('Falha ao inicializar Firebase: $error\n$stackTrace');
+    runApp(MaterialApp(home: Scaffold(body: Center(
+      child: SelectableText('Erro ao inicializar Firebase: $error'),
+    ))));
+    return;
+  }
+  try {
+    _isDarkMode.value = await ThemeService().carregarTema();
+  } catch (error) {
+    debugPrint('Não foi possível carregar o tema: $error');
+  }
   runApp(const PiramidGameApp());
 }
 

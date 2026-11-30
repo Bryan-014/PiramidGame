@@ -48,7 +48,7 @@ class LevelSummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colorScheme.outlineVariant.withOpacity(.45)),
+        border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: .45)),
         boxShadow: AppShadows.soft(),
       ),
       child: Row(
@@ -79,7 +79,7 @@ class LevelSummaryCard extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 7,
-                    backgroundColor: AppColors.primary.withOpacity(.10),
+                    backgroundColor: AppColors.primary.withValues(alpha: .10),
                     valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
                   ),
                 ),
@@ -113,9 +113,9 @@ class SaveStudentButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.primary.withOpacity(.45),
+          disabledBackgroundColor: AppColors.primary.withValues(alpha: .45),
           elevation: 7,
-          shadowColor: AppColors.primary.withOpacity(.30),
+          shadowColor: AppColors.primary.withValues(alpha: .30),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         ),
         icon: loading
@@ -145,9 +145,9 @@ class _ProgressPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.14),
+        color: Colors.white.withValues(alpha: .14),
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white.withOpacity(.12)),
+        border: Border.all(color: Colors.white.withValues(alpha: .12)),
       ),
       child: Column(
         children: [
@@ -158,7 +158,7 @@ class _ProgressPanel extends StatelessWidget {
               Expanded(
                 child: Text(
                   'Nível Lenda atual',
-                  style: TextStyle(color: Colors.white.withOpacity(.88), fontSize: 13, fontWeight: FontWeight.w700),
+                  style: TextStyle(color: Colors.white.withValues(alpha: .88), fontSize: 13, fontWeight: FontWeight.w700),
                 ),
               ),
               Text(
@@ -173,7 +173,7 @@ class _ProgressPanel extends StatelessWidget {
             child: LinearProgressIndicator(
               value: progress,
               minHeight: 7,
-              backgroundColor: Colors.white.withOpacity(.18),
+              backgroundColor: Colors.white.withValues(alpha: .18),
               valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
             ),
           ),

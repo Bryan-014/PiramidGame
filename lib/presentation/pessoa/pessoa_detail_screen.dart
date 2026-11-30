@@ -6,7 +6,6 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../../data/repositories/pessoa_repository.dart';
 import '../../data/services/firestore_service.dart';
 import '../../domain/facades/pessoa_facade.dart';
-import '../../domain/models/pessoa_model.dart';
 import 'pessoa_viewmodel.dart';
 
 class PessoaDetailScreen extends StatefulWidget {

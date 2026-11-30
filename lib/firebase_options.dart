@@ -53,12 +53,12 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: '',
-    appId: '',
-    messagingSenderId: '',
+    apiKey: 'AIzaSyBK4l0mHs9c-K8n5ZaWaoeg6Ny_Yrzj4iE',
+    appId: '1:778848125927:web:f5e8ec0a57799aee873342',
+    messagingSenderId: '778848125927',
     projectId: 'piramidgame-eb2ab',
     authDomain: 'piramidgame-eb2ab.firebaseapp.com',
     storageBucket: 'piramidgame-eb2ab.firebasestorage.app',
-    measurementId: '',
+    measurementId: 'G-VXD77N41MW',
   );
 }

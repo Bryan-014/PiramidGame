@@ -104,7 +104,7 @@ class PodiumCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: highlight ? AppColors.primary : colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: highlight ? AppColors.primary : colorScheme.outlineVariant.withOpacity(.45)),
+        border: Border.all(color: highlight ? AppColors.primary : colorScheme.outlineVariant.withValues(alpha: .45)),
         boxShadow: AppShadows.soft(highlight ? AppColors.primary : Colors.black),
       ),
       child: Column(
@@ -131,7 +131,7 @@ class PodiumCard extends StatelessWidget {
           Text(
             '${student.legendLevel} pts',
             style: TextStyle(
-              color: highlight ? Colors.white.withOpacity(.92) : colorScheme.onSurfaceVariant,
+              color: highlight ? Colors.white.withValues(alpha: .92) : colorScheme.onSurfaceVariant,
               fontSize: 12,
               fontWeight: FontWeight.w800,
             ),
@@ -159,7 +159,7 @@ class RankingCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: colorScheme.outlineVariant.withOpacity(.45)),
+        border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: .45)),
         boxShadow: AppShadows.soft(),
       ),
       child: Row(
@@ -193,7 +193,7 @@ class RankingCard extends StatelessWidget {
                   child: LinearProgressIndicator(
                     value: progress,
                     minHeight: 7,
-                    backgroundColor: AppColors.primary.withOpacity(.10),
+                    backgroundColor: AppColors.primary.withValues(alpha: .10),
                     valueColor: AlwaysStoppedAnimation<Color>(position <= 3 ? color : AppColors.primary),
                   ),
                 ),
@@ -212,7 +212,7 @@ class RankingCard extends StatelessWidget {
                 const Icon(Icons.workspace_premium_rounded, color: Colors.white, size: 17),
                 const SizedBox(height: 2),
                 Text('${student.legendLevel}', style: const TextStyle(color: Colors.white, fontSize: 15, fontWeight: FontWeight.w900)),
-                Text('pts', style: TextStyle(color: Colors.white.withOpacity(.82), fontSize: 10, fontWeight: FontWeight.w700)),
+                Text('pts', style: TextStyle(color: Colors.white.withValues(alpha: .82), fontSize: 10, fontWeight: FontWeight.w700)),
               ],
             ),
           ),

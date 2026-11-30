@@ -40,7 +40,7 @@ class AppShadows {
 
   static List<BoxShadow> soft([Color color = Colors.black]) => [
         BoxShadow(
-          color: color.withOpacity(.05),
+          color: color.withValues(alpha: .05),
           blurRadius: 14,
           offset: const Offset(0, 7),
         ),
@@ -48,7 +48,7 @@ class AppShadows {
 
   static List<BoxShadow> primary() => [
         BoxShadow(
-          color: AppColors.primary.withOpacity(.22),
+          color: AppColors.primary.withValues(alpha: .22),
           blurRadius: 20,
           offset: const Offset(0, 10),
         ),

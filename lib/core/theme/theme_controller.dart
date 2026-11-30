@@ -112,7 +112,7 @@ class AppTheme {
       ),
 
       navigationBarTheme: NavigationBarThemeData(
-        indicatorColor: secondary.withOpacity(.15),
+        indicatorColor: secondary.withValues(alpha: .15),
         backgroundColor: Colors.white,
         elevation: 8,
         iconTheme: WidgetStateProperty.resolveWith((states) {
@@ -126,7 +126,7 @@ class AppTheme {
 
       chipTheme: ChipThemeData(
         backgroundColor: Colors.grey.shade100,
-        selectedColor: secondary.withOpacity(.15),
+        selectedColor: secondary.withValues(alpha: .15),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -211,7 +211,7 @@ class AppTheme {
 
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: const Color(0xFF1A1A1A),
-        indicatorColor: primary.withOpacity(.25),
+        indicatorColor: primary.withValues(alpha: .25),
       ),
     );
   }

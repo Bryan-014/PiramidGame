@@ -159,7 +159,7 @@ class StudentListCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: colorScheme.outlineVariant.withOpacity(.45)),
+            border: Border.all(color: colorScheme.outlineVariant.withValues(alpha: .45)),
             boxShadow: AppShadows.soft(),
           ),
           child: Row(

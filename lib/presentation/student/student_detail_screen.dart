@@ -16,7 +16,7 @@ import 'student_viewmodel.dart';
 import 'widgets/student_detail_widgets.dart';
 
 class StudentDetailScreen extends StatefulWidget {
-  const StudentDetailScreen({
+  StudentDetailScreen({
     super.key,
     String? studentId,
     String? alunoId,

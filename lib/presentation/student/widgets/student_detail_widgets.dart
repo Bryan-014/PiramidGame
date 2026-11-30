@@ -40,7 +40,7 @@ class StudentDetailHero extends StatelessWidget {
                     '"${student.nickname}"',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: Colors.white.withOpacity(.84), fontSize: 14, fontWeight: FontWeight.w600),
+                    style: TextStyle(color: Colors.white.withValues(alpha: .84), fontSize: 14, fontWeight: FontWeight.w600),
                   ),
                 ],
               ],
@@ -100,7 +100,7 @@ class DetailActions extends StatelessWidget {
                 backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
                 elevation: 7,
-                shadowColor: Colors.red.withOpacity(.30),
+                shadowColor: Colors.red.withValues(alpha: .30),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 textStyle: const TextStyle(fontWeight: FontWeight.w900),
               ),
@@ -123,9 +123,9 @@ class _HeroAvatar extends StatelessWidget {
       width: 68,
       height: 68,
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(.16),
+        color: Colors.white.withValues(alpha: .16),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(.24), width: 1.4),
+        border: Border.all(color: Colors.white.withValues(alpha: .24), width: 1.4),
       ),
       child: Center(
         child: Text(
@@ -164,7 +164,7 @@ class _HeroFooter extends StatelessWidget {
           child: LinearProgressIndicator(
             value: progress,
             minHeight: 7,
-            backgroundColor: Colors.white.withOpacity(.18),
+            backgroundColor: Colors.white.withValues(alpha: .18),
             valueColor: const AlwaysStoppedAnimation<Color>(Colors.white),
           ),
         ),

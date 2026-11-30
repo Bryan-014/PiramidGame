@@ -72,15 +72,28 @@ class AuthRepository {
 
   Future<Result<bool>> sair() async {
     try {
-      await _googleAuthService.sair();
+      // Firebase is the source of truth for the authenticated session.
       await _authService.sair();
-      await _localStorageService.limparUsuario();
-      return const Success(true);
     } on FirebaseAuthException catch (error) {
       return Failure(_mensagemAuth(error));
     } catch (error) {
       return Failure('Não foi possível sair da conta: $error');
     }
+
+    // Secondary cleanup should not prevent a successful Firebase logout.
+    try {
+      await _googleAuthService.sair()
+          .timeout(const Duration(seconds: 3));
+    } catch (error) {
+      print('Falha ao desconectar Google Sign-In: $error');
+    }
+    try {
+      await _localStorageService.limparUsuario()
+          .timeout(const Duration(seconds: 3));
+    } catch (error) {
+      print('Falha ao limpar armazenamento local: $error');
+    }
+    return const Success(true);
   }
 
   Future<Result<UsuarioModel>> _registrarSessao(User user) async {
@@ -89,16 +102,28 @@ class AuthRepository {
       nome: user.displayName ?? '',
       email: user.email ?? '',
     );
+
+    // Firebase Authentication is the source of truth for login.
+    // Firestore profile synchronization must never block navigation.
+    _sincronizarPerfil(usuario);
+    return Success(usuario);
+  }
+
+  Future<void> _sincronizarPerfil(UsuarioModel usuario) async {
     try {
-      await _firestoreService.salvar('usuarios', user.uid, usuario.toJson());
-      await _localStorageService.salvarUsuario(user.uid);
-      return Success(usuario);
-    } on FirebaseException catch (error) {
-      return Failure(
-          'A conta foi autenticada, mas não foi possível salvar o perfil: ${error.message ?? error.code}');
+      await _firestoreService
+          .salvar('usuarios', usuario.uid, usuario.toJson())
+          .timeout(const Duration(seconds: 8));
     } catch (error) {
-      return Failure(
-          'A conta foi autenticada, mas não foi possível salvar a sessão: $error');
+      // Profile synchronization is best-effort; surface failures in logs.
+      // Firestore security rules and database provisioning must be checked.
+      print('Falha ao sincronizar perfil no Firestore: $error');
+    }
+    try {
+      await _localStorageService.salvarUsuario(usuario.uid)
+          .timeout(const Duration(seconds: 4));
+    } catch (error) {
+      print('Falha ao armazenar UID localmente: $error');
     }
   }
 

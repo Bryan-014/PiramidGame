@@ -1,5 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'aluno_model.dart';
+import 'student_model.dart';
 
 class PessoaModel {
   final String id;
@@ -20,8 +20,8 @@ class PessoaModel {
     required this.criadoPor,
   });
 
-  static const List<String> criteriosKeys = Aluno.criteriosKeys;
-  static const Map<String, String> criteriosLabels = Aluno.criteriosLabels;
+  static const List<String> criteriosKeys = Student.criteriaKeys;
+  static const Map<String, String> criteriosLabels = Student.criteriaLabels;
 
   static Map<String, int> notasIniciais() =>
       {for (final key in criteriosKeys) key: 1};

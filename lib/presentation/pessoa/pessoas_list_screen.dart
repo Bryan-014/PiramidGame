@@ -3,7 +3,6 @@ import 'package:go_router/go_router.dart';
 import 'package:signals/signals_flutter.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'pessoa_viewmodel.dart';
-import '../../core/patterns/result.dart';
 
 class PessoasListScreen extends StatelessWidget {
   final PessoaViewModel pessoaViewModel;

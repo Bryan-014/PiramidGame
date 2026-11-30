@@ -1,38 +1,45 @@
-import 'dart:convert';
-import '../../core/storage/local_storage.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../../domain/models/student_model.dart';
-import '../../core/storage/storage_instance.dart';
 
 class StudentService {
-  static const String _storageKey = 'students';
-  static const String _legacyStorageKey = 'alunos';
+  final FirebaseFirestore _db;
+  StudentService({FirebaseFirestore? firestore})
+      : _db = firestore ?? FirebaseFirestore.instance;
 
-  final LocalStorage _storage;
-
-  StudentService([LocalStorage? storage]) : _storage = storage ?? appStorage;
+  CollectionReference<Map<String, dynamic>> get _students =>
+      _db.collection('students');
 
   Future<List<Student>> loadAll() async {
-    final raw = await _storage.getString(_storageKey) ?? 
-                await _storage.getString(_legacyStorageKey);
-
-    if (raw == null || raw.trim().isEmpty) return [];
-
-    try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! List) return [];
-
-      return decoded
-          .whereType<Map>()
-          .map((item) => Student.fromJson(Map<String, dynamic>.from(item)))
-          .toList();
-    } catch (_) {
-      return [];
-    }
+    final snapshot = await _students.get();
+    return snapshot.docs.map((doc) => Student.fromJson({
+      ...doc.data(), 'id': doc.id,
+    })).toList(growable: false);
   }
 
   Future<bool> saveAll(List<Student> students) async {
-    final raw = jsonEncode(students.map((student) => student.toJson()).toList());
-    return _storage.setString(_storageKey, raw);
+    final existing = await _students.get();
+    final ids = students.map((s) => s.id).toSet();
+    if (students.any((s) => s.id.isEmpty) || ids.length != students.length) {
+      throw ArgumentError('IDs de alunos inválidos ou duplicados.');
+    }
+    
+    final operations = <void Function(WriteBatch)>[];
+    for (final student in students) {
+      operations.add((batch) => batch.set(_students.doc(student.id), student.toJson()));
+    }
+    for (final doc in existing.docs) {
+      if (!ids.contains(doc.id)) {
+        operations.add((batch) => batch.delete(doc.reference));
+      }
+    }
+    for (var i = 0; i < operations.length; i += 400) {
+      final batch = _db.batch();
+      for (final op in operations.skip(i).take(400)) {
+        op(batch);
+      }
+      await batch.commit();
+    }
+    return true;
   }
 
   Future<List<Student>> buscarTodos() => loadAll();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -45,7 +46,9 @@ class _SplashScreenState extends State<SplashScreen>
 
   Future<void> _start() async {
     await Future.delayed(const Duration(seconds: 2));
-    if (mounted) context.go('/home');
+    if (mounted) {
+      context.go(FirebaseAuth.instance.currentUser == null ? '/login' : '/home');
+    }
   }
 
   @override
@@ -81,7 +84,7 @@ class _SplashScreenState extends State<SplashScreen>
                     width: 140,
                     height: 140,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.12),
+                      color: Colors.white.withValues(alpha: .12),
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: Colors.white24,
@@ -108,7 +111,7 @@ class _SplashScreenState extends State<SplashScreen>
                   Text(
                     'Ranking de Popularidade',
                     style: TextStyle(
-                      color: Colors.white.withOpacity(.85),
+                      color: Colors.white.withValues(alpha: .85),
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
                     ),
@@ -120,7 +123,7 @@ class _SplashScreenState extends State<SplashScreen>
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(.12),
+                      color: Colors.white.withValues(alpha: .12),
                       borderRadius: BorderRadius.circular(30),
                     ),
                     child: const Text(

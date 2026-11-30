@@ -1,3 +1,8 @@
+import '../../presentation/auth/login_screen.dart';
+import '../../presentation/auth/cadastro_usuario_screen.dart';
+import '../../presentation/pessoa/pessoa_form_screen.dart';
+import '../../presentation/pessoa/pessoa_detail_screen.dart';
+import '../../presentation/avaliacao/avaliacao_screen.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentation/splash/splash_screen.dart';
 import '../../presentation/home/home_screen.dart';

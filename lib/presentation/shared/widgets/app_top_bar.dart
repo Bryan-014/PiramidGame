@@ -43,9 +43,9 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(.14),
+              color: Colors.white.withValues(alpha: .14),
               shape: BoxShape.circle,
-              border: Border.all(color: Colors.white.withOpacity(.22)),
+              border: Border.all(color: Colors.white.withValues(alpha: .22)),
             ),
             child: Icon(icon, color: Colors.white, size: 23),
           ),
@@ -72,7 +72,7 @@ class AppTopBar extends StatelessWidget implements PreferredSizeWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white.withOpacity(.86),
+                    color: Colors.white.withValues(alpha: .86),
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -119,7 +119,7 @@ class _RoundHeaderButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: Colors.white.withOpacity(.14),
+      color: Colors.white.withValues(alpha: .14),
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
